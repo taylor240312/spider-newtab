@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Spider-Verse New Tab</title>
+
+<style>
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* FUNDO */
+body {
+  background: url("https://images4.alphacoders.com/980/980848.jpg") center/cover no-repeat;
+}
+
+/* OVERLAY CINEMATOGRÁFICO */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  pointer-events: none;
+}
+
+/* CENTRO */
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  text-align: center;
+}
+
+/* RELÓGIO */
+#time {
+  font-size: 72px;
+  font-weight: bold;
+  text-shadow: 0 0 25px rgba(0,140,255,0.7);
+}
+
+/* LINKS */
+.links {
+  margin-top: 20px;
+}
+
+a {
+  color: #4aa3ff;
+  text-decoration: none;
+  margin: 10px;
+  font-size: 18px;
+}
+
+a:hover {
+  color: #ff2a6d;
+  text-shadow: 0 0 10px rgba(255,42,109,0.6);
+}
+
+/* GLASS CARD */
+.glass {
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(8px);
+  display: inline-block;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="center glass">
+  <div id="time">00:00</div>
+
+  <div class="links">
+    <a href="https://google.com">Google</a>
+    <a href="https://chatgpt.com">ChatGPT</a>
+    <a href="https://youtube.com">YouTube</a>
+    <a href="https://github.com">GitHub</a>
+  </div>
+</div>
+
+<script>
+function updateTime() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  document.getElementById("time").textContent = h + ":" + m;
+}
+setInterval(updateTime, 1000);
+updateTime();
+</script>
+
+</body>
+</html>
